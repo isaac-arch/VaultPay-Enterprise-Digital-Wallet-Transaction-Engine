@@ -1,0 +1,28 @@
+CREATE DATABASE vaultpay;
+USE vaultpay;
+
+CREATE TABLE users (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(100),
+ email VARCHAR(150) UNIQUE,
+ password VARCHAR(255),
+ role ENUM('user','admin') DEFAULT 'user',
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE wallets (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ user_id INT UNIQUE,
+ balance DECIMAL(15,2) DEFAULT 0,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE transactions (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ reference VARCHAR(100),
+ wallet_id INT,
+ type ENUM('debit','credit'),
+ amount DECIMAL(15,2),
+ description VARCHAR(255),
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
